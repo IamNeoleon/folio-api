@@ -12,4 +12,93 @@ model User {
     id       String @id @default(uuid())
     email    String @unique
     password String
+
+    reviews Review[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@map("users")
+}
+
+model Book {
+    id          String  @id @default(uuid())
+    title       String
+    description String?
+    price       Int
+
+    categoryId String   @map("category_id")
+    category   Category @relation(fields: [categoryId], references: [id])
+
+    authorId String @map("author_id")
+    author   Author @relation(fields: [authorId], references: [id])
+
+    reviews    Review[]
+    bookImages BookImage[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([categoryId])
+    @@index([authorId])
+    @@map("books")
+}
+
+model Category {
+    id    String @id @default(uuid())
+    title String @unique
+    books Book[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@map("categories")
+}
+
+model Author {
+    id       String  @id @default(uuid())
+    fullName String  @map("full_name")
+    bio      String?
+    books    Book[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@unique([fullName])
+    @@map("authors")
+}
+
+model Review {
+    id     String @id @default(uuid())
+    text   String
+    rating Int
+
+    userId String @map("user_id")
+    user   User   @relation(fields: [userId], references: [id])
+
+    bookId String @map("book_id")
+    book   Book   @relation(fields: [bookId], references: [id])
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@unique([userId, bookId])
+    @@index([userId])
+    @@index([bookId])
+    @@map("reviews")
+}
+
+model BookImage {
+    id     String  @id @default(uuid())
+    url    String
+    isMain Boolean @map("is_main")
+
+    bookId String @map("book_id")
+    book   Book   @relation(fields: [bookId], references: [id])
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@unique([bookId, isMain])
+    @@map("book_images")
 }
