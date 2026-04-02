@@ -22,7 +22,7 @@ async function bootstrap() {
 
     const config = new DocumentBuilder()
         .setTitle('Folio API')
-        .setDescription('Documentationm for Folio API')
+        .setDescription('Documentation for Folio API')
         .setVersion('1.0')
         .build();
 
