@@ -243,7 +243,7 @@ export type BookWhereInput = {
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
   reviews?: Prisma.ReviewListRelationFilter
-  bookImages?: Prisma.BookImageListRelationFilter
+  images?: Prisma.BookImageListRelationFilter
 }
 
 export type BookOrderByWithRelationInput = {
@@ -258,7 +258,7 @@ export type BookOrderByWithRelationInput = {
   category?: Prisma.CategoryOrderByWithRelationInput
   author?: Prisma.AuthorOrderByWithRelationInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
-  bookImages?: Prisma.BookImageOrderByRelationAggregateInput
+  images?: Prisma.BookImageOrderByRelationAggregateInput
 }
 
 export type BookWhereUniqueInput = Prisma.AtLeast<{
@@ -276,7 +276,7 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
   reviews?: Prisma.ReviewListRelationFilter
-  bookImages?: Prisma.BookImageListRelationFilter
+  images?: Prisma.BookImageListRelationFilter
 }, "id">
 
 export type BookOrderByWithAggregationInput = {
@@ -319,7 +319,7 @@ export type BookCreateInput = {
   category: Prisma.CategoryCreateNestedOneWithoutBooksInput
   author: Prisma.AuthorCreateNestedOneWithoutBooksInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
-  bookImages?: Prisma.BookImageCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateInput = {
@@ -332,7 +332,7 @@ export type BookUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
-  bookImages?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookUpdateInput = {
@@ -345,7 +345,7 @@ export type BookUpdateInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutBooksNestedInput
   author?: Prisma.AuthorUpdateOneRequiredWithoutBooksNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
-  bookImages?: Prisma.BookImageUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateInput = {
@@ -358,7 +358,7 @@ export type BookUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
-  bookImages?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateManyInput = {
@@ -558,18 +558,18 @@ export type BookUpdateOneRequiredWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutReviewsInput, Prisma.BookUpdateWithoutReviewsInput>, Prisma.BookUncheckedUpdateWithoutReviewsInput>
 }
 
-export type BookCreateNestedOneWithoutBookImagesInput = {
-  create?: Prisma.XOR<Prisma.BookCreateWithoutBookImagesInput, Prisma.BookUncheckedCreateWithoutBookImagesInput>
-  connectOrCreate?: Prisma.BookCreateOrConnectWithoutBookImagesInput
+export type BookCreateNestedOneWithoutImagesInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutImagesInput, Prisma.BookUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutImagesInput
   connect?: Prisma.BookWhereUniqueInput
 }
 
-export type BookUpdateOneRequiredWithoutBookImagesNestedInput = {
-  create?: Prisma.XOR<Prisma.BookCreateWithoutBookImagesInput, Prisma.BookUncheckedCreateWithoutBookImagesInput>
-  connectOrCreate?: Prisma.BookCreateOrConnectWithoutBookImagesInput
-  upsert?: Prisma.BookUpsertWithoutBookImagesInput
+export type BookUpdateOneRequiredWithoutImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutImagesInput, Prisma.BookUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutImagesInput
+  upsert?: Prisma.BookUpsertWithoutImagesInput
   connect?: Prisma.BookWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutBookImagesInput, Prisma.BookUpdateWithoutBookImagesInput>, Prisma.BookUncheckedUpdateWithoutBookImagesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutImagesInput, Prisma.BookUpdateWithoutImagesInput>, Prisma.BookUncheckedUpdateWithoutImagesInput>
 }
 
 export type BookCreateWithoutCategoryInput = {
@@ -581,7 +581,7 @@ export type BookCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   author: Prisma.AuthorCreateNestedOneWithoutBooksInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
-  bookImages?: Prisma.BookImageCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutCategoryInput = {
@@ -593,7 +593,7 @@ export type BookUncheckedCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
-  bookImages?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutCategoryInput = {
@@ -644,7 +644,7 @@ export type BookCreateWithoutAuthorInput = {
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutBooksInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
-  bookImages?: Prisma.BookImageCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutAuthorInput = {
@@ -656,7 +656,7 @@ export type BookUncheckedCreateWithoutAuthorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
-  bookImages?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutAuthorInput = {
@@ -693,7 +693,7 @@ export type BookCreateWithoutReviewsInput = {
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutBooksInput
   author: Prisma.AuthorCreateNestedOneWithoutBooksInput
-  bookImages?: Prisma.BookImageCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutReviewsInput = {
@@ -705,7 +705,7 @@ export type BookUncheckedCreateWithoutReviewsInput = {
   authorId: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  bookImages?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
+  images?: Prisma.BookImageUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutReviewsInput = {
@@ -733,7 +733,7 @@ export type BookUpdateWithoutReviewsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutBooksNestedInput
   author?: Prisma.AuthorUpdateOneRequiredWithoutBooksNestedInput
-  bookImages?: Prisma.BookImageUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutReviewsInput = {
@@ -745,10 +745,10 @@ export type BookUncheckedUpdateWithoutReviewsInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bookImages?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
 }
 
-export type BookCreateWithoutBookImagesInput = {
+export type BookCreateWithoutImagesInput = {
   id?: string
   title: string
   description?: string | null
@@ -760,7 +760,7 @@ export type BookCreateWithoutBookImagesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
 }
 
-export type BookUncheckedCreateWithoutBookImagesInput = {
+export type BookUncheckedCreateWithoutImagesInput = {
   id?: string
   title: string
   description?: string | null
@@ -772,23 +772,23 @@ export type BookUncheckedCreateWithoutBookImagesInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
 }
 
-export type BookCreateOrConnectWithoutBookImagesInput = {
+export type BookCreateOrConnectWithoutImagesInput = {
   where: Prisma.BookWhereUniqueInput
-  create: Prisma.XOR<Prisma.BookCreateWithoutBookImagesInput, Prisma.BookUncheckedCreateWithoutBookImagesInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutImagesInput, Prisma.BookUncheckedCreateWithoutImagesInput>
 }
 
-export type BookUpsertWithoutBookImagesInput = {
-  update: Prisma.XOR<Prisma.BookUpdateWithoutBookImagesInput, Prisma.BookUncheckedUpdateWithoutBookImagesInput>
-  create: Prisma.XOR<Prisma.BookCreateWithoutBookImagesInput, Prisma.BookUncheckedCreateWithoutBookImagesInput>
+export type BookUpsertWithoutImagesInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutImagesInput, Prisma.BookUncheckedUpdateWithoutImagesInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutImagesInput, Prisma.BookUncheckedCreateWithoutImagesInput>
   where?: Prisma.BookWhereInput
 }
 
-export type BookUpdateToOneWithWhereWithoutBookImagesInput = {
+export type BookUpdateToOneWithWhereWithoutImagesInput = {
   where?: Prisma.BookWhereInput
-  data: Prisma.XOR<Prisma.BookUpdateWithoutBookImagesInput, Prisma.BookUncheckedUpdateWithoutBookImagesInput>
+  data: Prisma.XOR<Prisma.BookUpdateWithoutImagesInput, Prisma.BookUncheckedUpdateWithoutImagesInput>
 }
 
-export type BookUpdateWithoutBookImagesInput = {
+export type BookUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -800,7 +800,7 @@ export type BookUpdateWithoutBookImagesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
 }
 
-export type BookUncheckedUpdateWithoutBookImagesInput = {
+export type BookUncheckedUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -831,7 +831,7 @@ export type BookUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.AuthorUpdateOneRequiredWithoutBooksNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
-  bookImages?: Prisma.BookImageUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutCategoryInput = {
@@ -843,7 +843,7 @@ export type BookUncheckedUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
-  bookImages?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateManyWithoutCategoryInput = {
@@ -875,7 +875,7 @@ export type BookUpdateWithoutAuthorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutBooksNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
-  bookImages?: Prisma.BookImageUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutAuthorInput = {
@@ -887,7 +887,7 @@ export type BookUncheckedUpdateWithoutAuthorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
-  bookImages?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
+  images?: Prisma.BookImageUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateManyWithoutAuthorInput = {
@@ -907,12 +907,12 @@ export type BookUncheckedUpdateManyWithoutAuthorInput = {
 
 export type BookCountOutputType = {
   reviews: number
-  bookImages: number
+  images: number
 }
 
 export type BookCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reviews?: boolean | BookCountOutputTypeCountReviewsArgs
-  bookImages?: boolean | BookCountOutputTypeCountBookImagesArgs
+  images?: boolean | BookCountOutputTypeCountImagesArgs
 }
 
 /**
@@ -935,7 +935,7 @@ export type BookCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Ex
 /**
  * BookCountOutputType without action
  */
-export type BookCountOutputTypeCountBookImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type BookCountOutputTypeCountImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BookImageWhereInput
 }
 
@@ -952,7 +952,7 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
   reviews?: boolean | Prisma.Book$reviewsArgs<ExtArgs>
-  bookImages?: boolean | Prisma.Book$bookImagesArgs<ExtArgs>
+  images?: boolean | Prisma.Book$imagesArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["book"]>
 
@@ -998,7 +998,7 @@ export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
   reviews?: boolean | Prisma.Book$reviewsArgs<ExtArgs>
-  bookImages?: boolean | Prisma.Book$bookImagesArgs<ExtArgs>
+  images?: boolean | Prisma.Book$imagesArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1016,7 +1016,7 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     category: Prisma.$CategoryPayload<ExtArgs>
     author: Prisma.$AuthorPayload<ExtArgs>
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
-    bookImages: Prisma.$BookImagePayload<ExtArgs>[]
+    images: Prisma.$BookImagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1424,7 +1424,7 @@ export interface Prisma__BookClient<T, Null = never, ExtArgs extends runtime.Typ
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   author<T extends Prisma.AuthorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthorDefaultArgs<ExtArgs>>): Prisma.Prisma__AuthorClient<runtime.Types.Result.GetResult<Prisma.$AuthorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   reviews<T extends Prisma.Book$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  bookImages<T extends Prisma.Book$bookImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$bookImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  images<T extends Prisma.Book$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1885,9 +1885,9 @@ export type Book$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 /**
- * Book.bookImages
+ * Book.images
  */
-export type Book$bookImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Book$imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the BookImage
    */

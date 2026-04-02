@@ -247,7 +247,7 @@ export type BookImageCreateInput = {
   isMain: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  book: Prisma.BookCreateNestedOneWithoutBookImagesInput
+  book: Prisma.BookCreateNestedOneWithoutImagesInput
 }
 
 export type BookImageUncheckedCreateInput = {
@@ -265,7 +265,7 @@ export type BookImageUpdateInput = {
   isMain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  book?: Prisma.BookUpdateOneRequiredWithoutBookImagesNestedInput
+  book?: Prisma.BookUpdateOneRequiredWithoutImagesNestedInput
 }
 
 export type BookImageUncheckedUpdateInput = {
